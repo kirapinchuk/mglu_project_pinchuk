@@ -1,14 +1,18 @@
 import nltk
 from nltk.corpus import inaugural # импорт нужного корпуса
 from nltk import pos_tag, ne_chunk # импорт функций для pos-теггинга и распознавания именованных сущностей
+
 for resource in ('inaugural', 'averaged_perceptron_tagger_eng','maxent_ne_chunker_tab','words', 'punkt', 'punkt_tab'):
   nltk.download(resource, quiet = True)
+
 inaugural_sents = inaugural.sents('2009-Obama.txt')[:50] # делим текст на предложения и берём первые 50
 print(len(inaugural_sents))
+
 for sentence in inaugural_sents:
     tagged = pos_tag(sentence) # присваиваем каждому слову часть речи
     tree = ne_chunk(tagged) # строим дерево именованных сущностей
     for subtree in tree:
         if hasattr(subtree, "label"): # находим именованные сущности и выводим в нужном формате
             print(f"{subtree.label()} - {" ".join(word for word, tag in subtree.leaves())}")
+
 # gpe - geopolitical entity
