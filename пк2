@@ -1,0 +1,17 @@
+import nltk
+from nltk import pos_tag, ne_chunk
+from nltk.corpus import inaugural
+
+for resource in ('inaugural', 'averaged_perceptron_tagger_eng','maxent_ne_chunker_tab','words', 'punkt_tab'):
+  nltk.download(resource, quiet = True)
+
+sentences = inaugural.sents("2009-Obama.txt"[:50])
+for sentence in sentences:
+    tagged = pos_tag(sentence)
+    tree = ne_chunk(tagged)
+    
+for subtree in tree:
+    if hasattr(subtree, "label"):
+        print(subtree.label(), "-", " ".join(word for word, tag in subtree.leaves()))
+
+# gpe - geopolitical entity
